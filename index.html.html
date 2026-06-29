@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDW — Sitios Web para Emprendedores</title>
+<meta name="description" content="SDW es una agencia digital académica que impulsa la transformación digital de pequeños negocios en El Carmen mediante páginas web, marketing digital y estrategia de crecimiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%232563EB'/><g fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='32' cy='32' r='15.5'/><path d='M16.5 32h31M32 16.5c4.3 4.3 6.8 9.8 6.8 15.5S36.3 43.7 32 48c-4.3-4.3-6.8-9.8-6.8-15.5S27.7 20.8 32 16.5z'/></g></svg>">
+<meta name="theme-color" content="#2563EB">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --primary:#2563EB;
+    --primary-dark:#1d4ed8;
+    --secondary:#1E293B;
+    --ink:#111827;
+    --support:#F8FAFC;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color:var(--ink);
+    background:#ffffff;
+    -webkit-font-smoothing:antialiased;
+  }
+  .shadow-soft{ box-shadow: 0 10px 40px -12px rgba(37,99,235,0.10); }
+  .shadow-soft-lg{ box-shadow: 0 30px 60px -20px rgba(15,23,42,0.12); }
+  .card-hover{ transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s cubic-bezier(.2,.8,.2,1); }
+  .card-hover:hover{ transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(37,99,235,0.18); }
+
+  /* Scroll reveal */
+  .reveal{ opacity:0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+  .reveal.is-visible{ opacity:1; transform: translateY(0); }
+  .reveal-stagger > * { transition-delay: calc(var(--i, 0) * 90ms); }
+
+  /* Floating ambient motion */
+  @keyframes floatY{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-14px); } }
+  @keyframes floatY2{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(10px); } }
+  .float{ animation: floatY 6s ease-in-out infinite; }
+  .float-slow{ animation: floatY2 8s ease-in-out infinite; }
+
+  @keyframes pulseDot{ 0%,100%{ opacity:.35; } 50%{ opacity:1; } }
+  .pulse-dot{ animation: pulseDot 2.2s ease-in-out infinite; }
+
+  @keyframes drawLine{ from{ stroke-dashoffset: 240; } to{ stroke-dashoffset: 0; } }
+  .draw-line{ stroke-dasharray: 240; animation: drawLine 2.4s ease-out forwards; }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .float, .float-slow, .pulse-dot{ animation:none; }
+    .draw-line{ stroke-dashoffset:0; animation:none; }
+    html{ scroll-behavior:auto; }
+    .animate-ping{ animation:none; }
+  }
+
+  .bg-grid{
+    background-image: radial-gradient(circle, rgba(37,99,235,0.10) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; bottom:-6px; width:0%; height:2px; background:var(--primary);
+    transition: width .3s ease;
+  }
+  .nav-link:hover::after{ width:100%; }
+
+  ::selection{ background: rgba(37,99,235,.18); }
+
+  .timeline-line{
+    background: linear-gradient(to right, transparent, rgba(37,99,235,.35), rgba(37,99,235,.35), transparent);
+  }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- ===================== NAV ===================== -->
+<header id="top" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/75 border-b border-slate-100">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2 font-extrabold text-lg tracking-tight text-slate-900">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white text-sm">SD</span>
+      SDW
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+      <a href="#proyecto" class="nav-link hover:text-slate-900">Proyecto</a>
+      <a href="#servicios" class="nav-link hover:text-slate-900">Servicios</a>
+      <a href="#proceso" class="nav-link hover:text-slate-900">Proceso</a>
+      <a href="#equipo" class="nav-link hover:text-slate-900">Equipo</a>
+    </nav>
+    <a href="#pitch" class="hidden md:inline-flex items-center rounded-full bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 hover:bg-blue-700 transition-colors">
+      Hablemos
+    </a>
+    <button id="menuBtn" class="md:hidden h-9 w-9 flex items-center justify-center rounded-lg border border-slate-200" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-6 py-4 flex flex-col gap-3 text-sm font-medium text-slate-700">
+    <a href="#proyecto">Proyecto</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#pitch" class="text-blue-600">Hablemos →</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="relative pt-40 pb-28 lg:pt-48 lg:pb-36 px-6 lg:px-10 overflow-hidden">
+  <div class="absolute -top-32 -right-32 w-[460px] h-[460px] rounded-full bg-blue-600/[0.06] blur-3xl"></div>
+  <div class="absolute top-1/3 -left-32 w-72 h-72 rounded-full bg-blue-600/[0.04] blur-3xl"></div>
+
+  <div class="relative max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal" style="--i:0">
+      <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold px-4 py-1.5 mb-7">
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 pulse-dot"></span>
+        Proyecto académico · Administración Empresarial
+      </span>
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.02]">
+        SDW
+      </h1>
+      <p class="mt-3 text-xl sm:text-2xl font-medium text-slate-500">
+        Sitios Web para Emprendedores
+      </p>
+      <p class="mt-7 text-lg text-slate-600 leading-relaxed max-w-lg">
+        Impulsamos la transformación digital de pequeños negocios mediante páginas web profesionales, marketing digital y estrategias de crecimiento.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#proyecto" class="inline-flex items-center justify-center rounded-full bg-blue-600 text-white font-semibold px-7 py-3.5 hover:bg-blue-700 transition-colors shadow-soft">
+          Conocer el proyecto
+        </a>
+        <a href="#servicios" class="inline-flex items-center justify-center rounded-full border border-slate-200 text-slate-700 font-semibold px-7 py-3.5 hover:border-slate-300 hover:bg-slate-50 transition-colors">
+          Nuestros servicios
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero mockup illustration: animated browser window -->
+    <div class="reveal" style="--i:1">
+      <div class="relative mx-auto max-w-md">
+        <div class="absolute -bottom-7 -right-4 w-24 h-16 rounded-2xl bg-white shadow-soft-lg border border-slate-100 float flex items-center justify-center gap-1 px-3 z-10">
+          <span class="text-[11px] font-semibold text-slate-400">Visitas</span>
+          <span class="text-base font-extrabold text-slate-900">+128%</span>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-slate-100 shadow-soft-lg overflow-hidden float-slow">
+          <div class="flex items-center gap-1.5 px-4 py-3 border-b border-slate-100 bg-slate-50">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span class="ml-3 text-[11px] text-slate-400">sdw-emprendedores.com</span>
+          </div>
+          <div class="p-6 space-y-4">
+            <div class="h-3 w-1/2 rounded-full bg-slate-100"></div>
+            <div class="h-7 w-3/4 rounded-md bg-slate-200"></div>
+            <div class="h-3 w-full rounded-full bg-slate-100"></div>
+            <div class="h-3 w-5/6 rounded-full bg-slate-100"></div>
+            <div class="flex gap-3 pt-2">
+              <div class="h-9 w-28 rounded-full bg-blue-600"></div>
+              <div class="h-9 w-24 rounded-full border border-slate-200"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 pt-3">
+              <div class="h-16 rounded-xl bg-blue-50 border border-blue-100"></div>
+              <div class="h-16 rounded-xl bg-slate-50 border border-slate-100"></div>
+              <div class="h-16 rounded-xl bg-slate-50 border border-slate-100"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOBRE EL PROYECTO ===================== -->
+<section id="proyecto" class="py-24 lg:py-32 px-6 lg:px-10 bg-white">
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 items-start">
+    <div class="reveal">
+      <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-3">Sobre el proyecto</h2>
+      <p class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+        Administración Empresarial convertida en una solución digital real.
+      </p>
+      <p class="mt-6 text-lg text-slate-600 leading-relaxed">
+        SDW nace como proyecto integrador de Administración Empresarial, pensado para acompañar a los pequeños negocios de El Carmen en su proceso de digitalización. La propuesta combina estrategia, diseño y desarrollo web para que cualquier emprendimiento local pueda tener presencia profesional en internet.
+      </p>
+    </div>
+
+    <div class="reveal rounded-3xl border border-slate-100 bg-slate-50 p-8 shadow-soft">
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Universidad</dt>
+          <dd class="mt-1.5 text-base font-semibold text-slate-900">Universidad Laica Eloy Alfaro de Manabí — Extensión El Carmen</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Carrera</dt>
+          <dd class="mt-1.5 text-base font-semibold text-slate-900">Administración de Empresas</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Curso</dt>
+          <dd class="mt-1.5 text-base font-semibold text-slate-900">Proyecto Integrador — Administración Empresarial</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Docente</dt>
+          <dd class="mt-1.5 text-base font-semibold text-slate-900">Arturo Quiroz</dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Fecha</dt>
+          <dd class="mt-1.5 text-base font-semibold text-slate-900">2026</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MISIÓN Y VISIÓN ===================== -->
+<section class="py-24 lg:py-32 px-6 lg:px-10 bg-slate-50">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-3">Misión &amp; Visión</h2>
+      <p class="text-3xl sm:text-4xl font-bold text-slate-900">Hacia dónde vamos</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="reveal card-hover rounded-3xl bg-white border border-slate-100 p-9 shadow-soft">
+        <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 mb-3">Misión</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Impulsar la transformación digital de negocios locales mediante estrategias digitales y desarrollo web.
+        </p>
+      </div>
+      <div class="reveal card-hover rounded-3xl bg-white border border-slate-100 p-9 shadow-soft">
+        <div class="w-12 h-12 rounded-2xl bg-slate-800 text-white flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 mb-3">Visión</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Ser una agencia líder en desarrollo web y marketing digital para pequeños emprendimientos.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VALORES ===================== -->
+<section id="valores" class="py-24 lg:py-32 px-6 lg:px-10 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-3">Valores</h2>
+      <p class="text-3xl sm:text-4xl font-bold text-slate-900">Lo que guía cada proyecto</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+
+      <div class="reveal card-hover rounded-2xl border border-slate-100 p-6 text-center">
+        <div class="mx-auto w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3V16h6v-.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3z"/></svg>
+        </div>
+        <p class="font-semibold text-slate-900 text-sm">Innovación</p>
+      </div>
+
+      <div class="reveal card-hover rounded-2xl border border-slate-100 p-6 text-center">
+        <div class="mx-auto w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <p class="font-semibold text-slate-900 text-sm">Responsabilidad</p>
+      </div>
+
+      <div class="reveal card-hover rounded-2xl border border-slate-100 p-6 text-center">
+        <div class="mx-auto w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        </div>
+        <p class="font-semibold text-slate-900 text-sm">Eficiencia</p>
+      </div>
+
+      <div class="reveal card-hover rounded-2xl border border-slate-100 p-6 text-center">
+        <div class="mx-auto w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12.5l2 2 4-5"/></svg>
+        </div>
+        <p class="font-semibold text-slate-900 text-sm">Compromiso</p>
+      </div>
+
+      <div class="reveal card-hover rounded-2xl border border-slate-100 p-6 text-center col-span-2 sm:col-span-1">
+        <div class="mx-auto w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.2-2.1-.6-.8 0-1.9 1-1.9h2A4.8 4.8 0 0 0 21 12 9 9 0 0 0 12 3z"/><circle cx="7.7" cy="10.5" r="1" fill="currentColor"/><circle cx="11" cy="7.3" r="1" fill="currentColor"/><circle cx="15.3" cy="8.6" r="1" fill="currentColor"/></svg>
+        </div>
+        <p class="font-semibold text-slate-900 text-sm">Creatividad</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FODA ===================== -->
+<section id="foda" class="py-24 lg:py-32 px-6 lg:px-10 bg-slate-50">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-3">Análisis FODA</h2>
+      <p class="text-3xl sm:text-4xl font-bold text-slate-900">Un diagnóstico honesto</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-6">
+
+      <div class="reveal card-hover rounded-3xl p-8 bg-white border border-slate-100 border-t-4 border-t-blue-500">
+        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12.5l2 2 4-5"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-3">Fortalezas</h3>
+        <ul class="space-y-1.5 text-slate-600 text-sm">
+          <li>· Equipo capacitado</li>
+          <li>· Organización</li>
+          <li>· Trabajo colaborativo</li>
+        </ul>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl p-8 bg-white border border-slate-100 border-t-4 border-t-emerald-500">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-3">Oportunidades</h3>
+        <ul class="space-y-1.5 text-slate-600 text-sm">
+          <li>· Crecimiento del mercado digital</li>
+          <li>· Emprendedores locales</li>
+        </ul>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl p-8 bg-white border border-slate-100 border-t-4 border-t-amber-500">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.7" r=".6" fill="currentColor"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-3">Debilidades</h3>
+        <ul class="space-y-1.5 text-slate-600 text-sm">
+          <li>· Startup nueva</li>
+          <li>· Sin portafolio</li>
+        </ul>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl p-8 bg-white border border-slate-100 border-t-4 border-t-rose-500">
+        <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-5">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><circle cx="12" cy="16" r=".6" fill="currentColor"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-3">Amenazas</h3>
+        <ul class="space-y-1.5 text-slate-600 text-sm">
+          <li>· Competencia</li>
+          <li>· Cambios del mercado</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICIOS ===================== -->
+<section id="servicios" class="py-24 lg:py-32 px-6 lg:px-10 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-3">Servicios</h2>
+      <p class="text-3xl sm:text-4xl font-bold text-slate-900">Todo lo que un negocio necesita para crecer en línea</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 6 4 9s-1.5 6.5-4 9c-2.5-2.5-4-6-4-9s1.5-6.5 4-9z"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">Desarrollo Web</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Sitios rápidos, responsivos y a la medida de cada negocio.</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.2"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="18" r="2.2"/><path d="M8 11l7-4M8 13l7 4"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">Gestión de Redes Sociales</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Contenido y presencia constante en los canales correctos.</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">Marketing Digital</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Campañas pensadas para convertir visitas en clientes reales.</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M21 21l-5.5-5.5"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">SEO Local</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Para que tu negocio aparezca cuando lo buscan en El Carmen.</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7"/><path d="M3 20h18"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">Analítica</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Datos claros para tomar mejores decisiones cada mes.</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c0 4-4 7-9 7-1 0-2-.1-2.8-.3L4 21l1.3-3.9C4.5 15.8 3 14 3 12c0-4 4-7 9-7s9 3 9 7z"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">Consultoría Digital</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Acompañamiento estratégico para emprendedores que inician.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODELO DE TRABAJO ===================== -->
+<section id="proceso" class="py-24 lg:py-32 px-6 lg:px-10 bg-slate-50 overflow-hidden">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-3">Modelo de trabajo</h2>
+      <p class="text-3xl sm:text-4xl font-bold text-slate-900">Un proceso claro, paso a paso</p>
+    </div>
+
+    <div class="relative">
+      <div class="hidden lg:block absolute top-6 left-0 right-0 h-px timeline-line"></div>
+      <div class="grid lg:grid-cols-6 gap-y-10 gap-x-4">
+
+        <div class="reveal text-center lg:text-left" style="--i:0">
+          <div class="mx-auto lg:mx-0 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold relative z-10">01</div>
+          <p class="mt-4 font-semibold text-slate-900">Briefing</p>
+          <p class="mt-1 text-sm text-slate-500">Entender el negocio</p>
+        </div>
+        <div class="reveal text-center lg:text-left" style="--i:1">
+          <div class="mx-auto lg:mx-0 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold relative z-10">02</div>
+          <p class="mt-4 font-semibold text-slate-900">Wireframe</p>
+          <p class="mt-1 text-sm text-slate-500">Boceto de la estructura</p>
+        </div>
+        <div class="reveal text-center lg:text-left" style="--i:2">
+          <div class="mx-auto lg:mx-0 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold relative z-10">03</div>
+          <p class="mt-4 font-semibold text-slate-900">Desarrollo</p>
+          <p class="mt-1 text-sm text-slate-500">Construcción del sitio</p>
+        </div>
+        <div class="reveal text-center lg:text-left" style="--i:3">
+          <div class="mx-auto lg:mx-0 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold relative z-10">04</div>
+          <p class="mt-4 font-semibold text-slate-900">Optimización</p>
+          <p class="mt-1 text-sm text-slate-500">Velocidad y SEO</p>
+        </div>
+        <div class="reveal text-center lg:text-left" style="--i:4">
+          <div class="mx-auto lg:mx-0 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold relative z-10">05</div>
+          <p class="mt-4 font-semibold text-slate-900">Entrega</p>
+          <p class="mt-1 text-sm text-slate-500">Sitio publicado</p>
+        </div>
+        <div class="reveal text-center lg:text-left" style="--i:5">
+          <div class="mx-auto lg:mx-0 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold relative z-10">06</div>
+          <p class="mt-4 font-semibold text-slate-900">Soporte</p>
+          <p class="mt-1 text-sm text-slate-500">Acompañamiento continuo</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ESTRATEGIA DE MARKETING ===================== -->
+<section class="py-24 lg:py-32 px-6 lg:px-10 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-3">Estrategia de marketing</h2>
+      <p class="text-3xl sm:text-4xl font-bold text-slate-900">Cómo llegamos a los negocios locales</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">Instagram</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Contenido educativo que conecta con emprendedores locales.</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M21 21l-5.5-5.5"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">SEO Local</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Optimización pensada para negocios de El Carmen.</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">Lead Magnet</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Auditoría gratuita de presencia digital para abrir la conversación.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PITCH EMPRESARIAL ===================== -->
+<section id="pitch" class="relative py-28 lg:py-36 px-6 lg:px-10 bg-blue-600 overflow-hidden">
+  <div class="absolute -top-32 -right-20 w-96 h-96 rounded-full bg-white/10 blur-3xl"></div>
+  <div class="relative max-w-3xl mx-auto text-center reveal">
+    <span class="inline-flex items-center gap-2 rounded-full bg-white/15 text-white text-xs font-semibold px-4 py-1.5 mb-8">Pitch empresarial</span>
+    <p class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug">
+      "Muchos negocios pierden clientes porque no tienen presencia web. En SDW desarrollamos sitios rápidos, modernos y optimizados para convertir visitas en ventas."
+    </p>
+  </div>
+</section>
+
+<!-- ===================== DESARROLLO DEL PRODUCTO ===================== -->
+<section class="py-24 lg:py-32 px-6 lg:px-10 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-3">Desarrollo del producto</h2>
+      <p class="text-3xl sm:text-4xl font-bold text-slate-900">Qué incluye cada sitio web</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-5">
+      <div class="reveal rounded-2xl border border-slate-100 p-6 text-center hover:border-blue-200 transition-colors">
+        <p class="font-semibold text-slate-900 text-sm">Landing Page</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-100 p-6 text-center hover:border-blue-200 transition-colors">
+        <p class="font-semibold text-slate-900 text-sm">Sitio responsive</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-100 p-6 text-center hover:border-blue-200 transition-colors">
+        <p class="font-semibold text-slate-900 text-sm">Formulario de contacto</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-100 p-6 text-center hover:border-blue-200 transition-colors">
+        <p class="font-semibold text-slate-900 text-sm">Integración WhatsApp</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-100 p-6 text-center hover:border-blue-200 transition-colors">
+        <p class="font-semibold text-slate-900 text-sm">Hosting</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-100 p-6 text-center hover:border-blue-200 transition-colors">
+        <p class="font-semibold text-slate-900 text-sm">Mantenimiento</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVALUACIÓN Y SOSTENIBILIDAD ===================== -->
+<section class="py-24 lg:py-32 px-6 lg:px-10 bg-slate-50">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-3">Evaluación y sostenibilidad</h2>
+      <p class="text-3xl sm:text-4xl font-bold text-slate-900">Pensado para durar</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="reveal text-center px-4">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-white shadow-soft text-blue-600 flex items-center justify-center mb-5">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 2.5-1.5c1.4 0 2.5.9 2.5 2s-1.1 2-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2a2.5 2.5 0 0 0 2.5-1.5"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">Económica</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Modelo de suscripción mensual, accesible para negocios pequeños.</p>
+      </div>
+
+      <div class="reveal text-center px-4">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-white shadow-soft text-blue-600 flex items-center justify-center mb-5">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.6-3 2.7-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M14.5 14.7c2 .1 3.7 1.4 4.1 4.3"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">Social</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Digitalización de pequeños negocios y su comunidad.</p>
+      </div>
+
+      <div class="reveal text-center px-4">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-white shadow-soft text-blue-600 flex items-center justify-center mb-5">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M5.5 9A7 7 0 0 1 19 9M18.5 15A7 7 0 0 1 5 15"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg mb-2">Tecnológica</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Actualización constante de herramientas y buenas prácticas.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EQUIPO ===================== -->
+<section id="equipo" class="py-24 lg:py-32 px-6 lg:px-10 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-3">Equipo</h2>
+      <p class="text-3xl sm:text-4xl font-bold text-slate-900">Quiénes están detrás de SDW</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8 text-center">
+        <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center text-xl font-bold mb-5">CC</div>
+        <p class="font-bold text-slate-900">Cristopher Stalin Chuba</p>
+        <p class="text-sm text-slate-500 mt-1">Líder de proyecto</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8 text-center">
+        <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-slate-600 to-slate-800 text-white flex items-center justify-center text-xl font-bold mb-5">KM</div>
+        <p class="font-bold text-slate-900">Kamily Noemí Macías</p>
+        <p class="text-sm text-slate-500 mt-1">Diseño y experiencia de usuario</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8 text-center">
+        <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-blue-600 to-slate-700 text-white flex items-center justify-center text-xl font-bold mb-5">JV</div>
+        <p class="font-bold text-slate-900">Jean Pierre Vera</p>
+        <p class="text-sm text-slate-500 mt-1">Desarrollo web</p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-slate-100 p-8 text-center">
+        <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-slate-700 to-blue-600 text-white flex items-center justify-center text-xl font-bold mb-5">KM</div>
+        <p class="font-bold text-slate-900">Karoline Brigitte Mero</p>
+        <p class="text-sm text-slate-500 mt-1">Marketing digital</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONCLUSIÓN ===================== -->
+<section class="py-24 lg:py-32 px-6 lg:px-10 bg-slate-50">
+  <div class="max-w-3xl mx-auto text-center reveal">
+    <h2 class="text-sm font-semibold text-blue-600 tracking-wide uppercase mb-6">Conclusión</h2>
+    <p class="text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
+      SDW demuestra cómo una adecuada administración empresarial puede convertirse en una solución digital real para fortalecer el crecimiento de los pequeños negocios.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-slate-900 text-slate-300 py-14 px-6 lg:px-10">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-2 text-white font-extrabold text-lg">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white text-sm">SD</span>
+      SDW
+    </div>
+    <div class="text-center sm:text-right text-sm text-slate-400 leading-relaxed">
+      <p>Proyecto Académico</p>
+      <p>Universidad Laica Eloy Alfaro de Manabí · Administración Empresarial</p>
+      <p>2026</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP FLOTANTE ===================== -->
+<a
+  href="https://wa.me/593989467989?text=Hola%20SDW%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Escríbenos por WhatsApp"
+  class="group fixed bottom-6 right-6 z-50 flex items-center"
+>
+  <span class="absolute inset-0 rounded-full bg-[#25D366] opacity-40 animate-ping"></span>
+  <span class="relative w-14 h-14 rounded-full bg-[#25D366] shadow-soft-lg flex items-center justify-center transition-transform group-hover:scale-105">
+    <svg viewBox="0 0 32 32" class="w-7 h-7" fill="white" aria-hidden="true">
+      <path d="M16.04 4C9.69 4 4.6 9.1 4.6 15.43c0 2.3.66 4.45 1.8 6.25L4.7 27.4l5.92-1.56a11.6 11.6 0 0 0 5.42 1.36h.01c6.35 0 11.44-5.1 11.44-11.43C27.49 9.1 22.4 4 16.04 4zm6.8 16.3c-.29.8-1.7 1.53-2.34 1.6-.6.07-1.36.1-2.2-.14-.5-.15-1.15-.36-1.98-.7-3.48-1.5-5.75-5.02-5.93-5.27-.17-.24-1.42-1.9-1.42-3.62 0-1.72.9-2.56 1.22-2.9.32-.34.7-.43.93-.43.23 0 .46 0 .66.01.21.01.5-.08.78.6.29.7.98 2.4 1.07 2.57.09.17.15.37.03.6-.12.23-.18.37-.36.57-.18.2-.37.45-.53.6-.17.17-.35.35-.15.7.2.36.9 1.49 1.94 2.42 1.34 1.2 2.46 1.57 2.83 1.74.37.17.59.15.81-.09.22-.24.93-1.08 1.18-1.45.25-.37.5-.31.83-.18.33.12 2.1.99 2.46 1.17.36.18.6.27.69.42.09.16.09.9-.2 1.7z"/>
+    </svg>
+  </span>
+  <span class="pointer-events-none absolute right-[64px] whitespace-nowrap rounded-full bg-slate-900 text-white text-xs font-medium px-3 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+    Escríbenos
+  </span>
+</a>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
